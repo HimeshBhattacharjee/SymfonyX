@@ -8,7 +8,7 @@ SymfonyX is a browser-based music player for discovering a small, openly license
 
 ## Live demonstration
 
-Public deployment is pending verification. Use the [local setup](#getting-started) to listen as a guest or choose **Sign up** to create a browser-local profile.
+**[Open SymfonyX on GitHub Pages](https://himeshbhattacharjee.github.io/SymfonyX/)** to listen as a guest or choose **Sign up** to create a browser-local profile.
 
 ## Features
 
@@ -124,7 +124,7 @@ The modernization baseline was tested in Microsoft Edge with profile creation an
 
 The branding release was retested in Edge at a local `/SymfonyX/` path. Both themes passed layout checks at 320, 390, 768, 1024 and 1440 pixels. All four web-font families loaded, and Bengali and Devanagari track names survived audio import. Keyboard checks covered opening and closing the mobile drawer, the skip link, playback and seeking. The test also exercised profile isolation, queue changes, playlists, likes, listening history, duplicate audio import, saved playback state after refresh, and failure handling for unavailable audio and an empty catalogue. All three public recordings played, and the test recorded no uncaught JavaScript exceptions.
 
-The final release passed the same Edge profile, playback, import and layout checks. The inline S/X mark was present on desktop, mobile and authentication screens, and the SVG favicon decoded successfully. A JSON backup restored preferences without removing the imported audio.
+The deployed release passed Edge profile, playback, import and layout checks at the public URL. The inline S/X mark was present on desktop, mobile and authentication screens, and the SVG favicon decoded and matched it. All three public catalogue recordings played. A JSON backup restored preferences while preserving imported audio.
 
 ## Known limitations
 
@@ -135,7 +135,7 @@ The final release passed the same Edge profile, playback, import and layout chec
 
 ## Deployment
 
-In the existing GitHub repository, open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select **main** and **/(root)**, and save. GitHub serves the static files directly from the branch. Subsequent pushes to `main` trigger a new deployment. Check the deployment status in GitHub, then verify the reported URL, a hash route and catalogue playback. [GitHub Pages publishing documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+The existing repository publishes from **main** and **/(root)** through **Settings → Pages → Deploy from a branch**. Subsequent pushes to `main` trigger a new deployment. Check the deployment status in GitHub, then verify the public URL, a hash route and catalogue playback. [GitHub Pages publishing documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Author
 
