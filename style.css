@@ -155,16 +155,30 @@ aside {
 }
 
 .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
     align-self: flex-start;
     font-family: var(--heading-font);
-    font-size: 2rem;
+    font-size: 1.72rem;
     font-weight: 700;
     letter-spacing: -.075em;
     line-height: 1.08;
     text-decoration: none;
 }
 
-.brand span {
+.brand-definitions {
+    position: absolute;
+    pointer-events: none;
+}
+
+.brand-mark {
+    flex: none;
+    width: 2.45rem;
+    height: 2.45rem;
+}
+
+.brand-accent {
     color: var(--accent);
 }
 
@@ -265,6 +279,11 @@ nav a[aria-current] svg {
     align-self: center;
     margin-inline-end: auto;
     font-size: 1.1rem;
+}
+
+.mobile-brand .brand-mark {
+    width: 1.65rem;
+    height: 1.65rem;
 }
 
 main {
@@ -580,6 +599,21 @@ dialog::backdrop {
     border-block-start: 3px solid var(--blue);
 }
 
+.auth-brand {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    font-family: var(--heading-font);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -.04em;
+}
+
+.auth-brand .brand-mark {
+    width: 1.85rem;
+    height: 1.85rem;
+}
+
 #editor-error {
     color: var(--error);
 }
@@ -675,6 +709,10 @@ dialog::backdrop {
 
     .mobile {
         display: inline-block;
+    }
+
+    .mobile-brand {
+        display: inline-flex;
     }
 
     .location {

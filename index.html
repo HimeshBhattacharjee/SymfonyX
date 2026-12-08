@@ -5,8 +5,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="SymfonyX, a browser-local music player by Himesh Bhattacharjee.">
-    <title>SymfonyX - Vibe &amp; Thrive</title>
-    <link rel="icon" href="data:,">
+    <title>SymfonyX — Vibe &amp; Thrive</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%231D4ED8%22%2F%3E%3Cpath%20d%3D%22M22%2010h-7a5%205%200%200%200%200%2010h4a5%205%200%200%201%200%2010h-8%22%20fill%3D%22none%22%20stroke%3D%22%23DBEAFE%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22m24%2015%208%2010m0-10-8%2010%22%20stroke%3D%22%2360A5FA%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..700&amp;family=Noto+Sans+Devanagari:wght@400..700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;family=Space+Grotesk:wght@500..700&amp;display=swap">
@@ -16,22 +16,33 @@
 </head>
 
 <body>
+    <svg class="brand-definitions" width="0" height="0" aria-hidden="true">
+        <symbol id="symfonyx-mark" viewBox="0 0 40 40">
+            <rect width="40" height="40" rx="10" fill="#1D4ED8"/><path d="M22 10h-7a5 5 0 0 0 0 10h4a5 5 0 0 1 0 10h-8" fill="none" stroke="#DBEAFE" stroke-width="3.5" stroke-linecap="round"/><path d="m24 15 8 10m0-10-8 10" stroke="#60A5FA" stroke-width="3.5" stroke-linecap="round"/>
+        </symbol>
+    </svg>
     <a class="skip" href="#content">Skip to content</a>
     <div class="shell">
         <aside id="sidebar" aria-label="Sidebar">
-            <a class="brand" href="#home">Symfony<span>X</span><small>Vibe &amp; Thrive</small></a>
+            <a class="brand" href="#home">
+                <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#symfonyx-mark"/></svg>
+                <span class="brand-text">Symfony<span class="brand-accent">X</span><small>Vibe &amp; Thrive</small></span>
+            </a>
             <nav id="navigation" aria-label="Main navigation"></nav>
             <footer class="credits">
                 <p>Independent music player by Himesh Bhattacharjee.</p>
                 <div><a href="https://github.com/HimeshBhattacharjee">GitHub</a> <a
-                        href="https://www.linkedin.com/in/himeshbhattacharjee/">LinkedIn</a> </div>
+                        href="https://www.linkedin.com/in/himeshbhattacharjee/">LinkedIn</a></div>
             </footer>
         </aside>
         <div class="workspace">
             <header class="topbar">
                 <button class="mobile icon" type="button" data-action="nav" aria-label="Toggle navigation"
                     aria-controls="sidebar" aria-expanded="false"><span aria-hidden="true">☰</span></button>
-                <a class="mobile mobile-brand brand" href="#home">Symfony<span>X</span></a>
+                <a class="mobile mobile-brand brand" href="#home">
+                    <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#symfonyx-mark"/></svg>
+                    <span class="brand-text">Symfony<span class="brand-accent">X</span></span>
+                </a>
                 <span class="location" id="location">Home</span>
                 <div class="actions" id="account"></div>
             </header>

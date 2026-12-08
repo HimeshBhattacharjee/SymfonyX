@@ -755,7 +755,10 @@ async function switchProfile(next, remember = false, updateSession = true, skipS
 
 function auth(mode) {
     const signup = mode === "signup";
-    edit(signup ? "Create a local profile" : "Log in", `<p>Demo profiles are stored in this browser. Use a demo passphrase you do not use elsewhere.</p>
+    edit(signup ? "Create a local profile" : "Log in", `<div class="auth-brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#symfonyx-mark"/></svg>
+        <span>Symfony<span class="brand-accent">X</span></span>
+        </div><p>Demo profiles are stored in this browser. Use a demo passphrase you do not use elsewhere.</p>
         ${signup ? field("Display name", "name", "", "required autocomplete='nickname'") : ""}
         ${field("Username", "username", "", "required autocomplete='username'")}
         ${field("Demo passphrase", "passphrase", "", `type="password" required autocomplete="${signup ? "new-password" : "current-password"}" ${signup ? 'minlength="8"' : ""}`)}

@@ -2,13 +2,13 @@
 
 **Vibe & Thrive**
 
-SymfonyX is a browser-based music player for discovering a small, openly licensed catalogue and organizing audio you already have. It started as a Spotify-inspired frontend exercise by Himesh Bhattacharjee. The current project has its own blue palette and typographic wordmark, with a shared player, personal playlists and a library stored on the listener’s device. The goal is a useful personal player that can run from a static site with no account server or build step.
+SymfonyX is a browser-based music player for discovering a small, openly licensed catalogue and organizing audio you already have. It started as a Spotify-inspired frontend exercise by Himesh Bhattacharjee. The current project has a blue S/X mark, a shared player, personal playlists and a library stored on the listener’s device. It runs from a static site with no account server or build step.
 
-[Getting started](#getting-started) · [Features](#features) · [Architecture](#application-architecture) · [Music credits](#music-credits-and-licensing) · [Deployment](#deployment)
+[Live demonstration](#live-demonstration) · [Features](#features) · [Architecture](#application-architecture) · [Getting started](#getting-started) · [Privacy](#data-storage-privacy-and-authentication) · [Music credits](#music-credits-and-licensing) · [Deployment](#deployment)
 
 ## Live demonstration
 
-GitHub Pages publication is pending the [legacy media history cleanup](#legacy-media-history). A local preview offers the full application. Open it in your browser and start listening as a guest, or choose **Sign up** to keep a separate library under a browser-local profile.
+Public deployment is pending verification. Use the [local setup](#getting-started) to listen as a guest or choose **Sign up** to create a browser-local profile.
 
 ## Features
 
@@ -66,7 +66,7 @@ SymfonyX/
 
 ## Getting started
 
-Clone the existing repository. During the current publication hold, use the local checkout that contains the modernization commits. The remote branch still contains the original player.
+Clone the repository and open the application directory.
 
 ```sh
 git clone https://github.com/HimeshBhattacharjee/SymfonyX.git
@@ -102,6 +102,18 @@ JSON backups include profile data such as playlists, likes, preferences and trac
 
 Artwork for the public catalogue is generated in CSS with inline icons. The [Google Fonts families](https://github.com/google/fonts/tree/main/ofl) Space Grotesk, Plus Jakarta Sans, Noto Sans Bengali and Noto Sans Devanagari are distributed under the SIL Open Font License. The repository has no standalone software licence. The third-party recording and font licences apply to their respective works.
 
+### Preferred recordings
+
+These commercial recordings are available on authorized services. SymfonyX keeps the openly licensed catalogue above for native playback. If you already have a lawful, browser-compatible copy of a preferred recording, you can add it privately through **Local Music**.
+
+| Language | Recording and release | Authorized listening |
+| --- | --- | --- |
+| English | **I Think They Call This Love** by Elliot James Reay, released as a single on July 17, 2024 | [Apple Music](https://music.apple.com/us/album/i-think-they-call-this-love-single/1774111278) |
+| Bengali | **Jodi Kichhu Amare Shudhao — যদি কিছু আমারে শুধাও** by Shyamal Mitra, with music and lyrics by Salil Chowdhury. Saregama’s *Music Of Salil Chowdhuri* listing credits the recording to 1963. | [Amazon Music](https://music.amazon.in/tracks/B0752D2JKV) · [Saregama’s official compilation](https://www.youtube.com/watch?v=xumUErOiH14&t=2065s) |
+| Hindi | **Gehra Hua (From Dhurandhar)**, credited to Shashwat Sachdev, Arijit Singh, Irshad Kamil and Armaan Khan. The soundtrack single was released on November 27, 2025. | [Apple Music](https://music.apple.com/us/song/1856547753) · [Saregama’s official video](https://www.youtube.com/watch?v=GX9x62kFsVU) |
+
+Apple’s Search API previews are licensed as promotional content under [Apple’s terms](https://performance-partners.apple.com/search-api). The links above open the licensed services for listening outside the SymfonyX queue.
+
 ## Browser compatibility
 
 Use a current browser with HTML audio, IndexedDB, Web Crypto, native dialogs and CSS grid. Use HTTPS or localhost for profile creation and audio import. Codec support varies by browser and operating system. The app tests whether selected files can be opened before importing them. Media Session controls are available where the browser and operating system expose them. System fonts remain available when the web fonts cannot load.
@@ -112,6 +124,8 @@ The modernization baseline was tested in Microsoft Edge with profile creation an
 
 The branding release was retested in Edge at a local `/SymfonyX/` path. Both themes passed layout checks at 320, 390, 768, 1024 and 1440 pixels. All four web-font families loaded, and Bengali and Devanagari track names survived audio import. Keyboard checks covered opening and closing the mobile drawer, the skip link, playback and seeking. The test also exercised profile isolation, queue changes, playlists, likes, listening history, duplicate audio import, saved playback state after refresh, and failure handling for unavailable audio and an empty catalogue. All three public recordings played, and the test recorded no uncaught JavaScript exceptions.
 
+The final release passed the same Edge profile, playback, import and layout checks. The inline S/X mark was present on desktop, mobile and authentication screens, and the SVG favicon decoded successfully. A JSON backup restored preferences without removing the imported audio.
+
 ## Known limitations
 
 - The catalogue contains three openly licensed recordings. There is no commercial streaming service integration.
@@ -121,57 +135,7 @@ The branding release was retested in Edge at a local `/SymfonyX/` path. Both the
 
 ## Deployment
 
-After the legacy media has been resolved, push the approved publishing branch to the existing `HimeshBhattacharjee/SymfonyX` repository. For the default branch, open **Settings → Pages**, select **Deploy from a branch**, then choose **main** and **/(root)**. Save and wait for GitHub’s deployment to succeed. Open the URL shown in Pages, then test the homepage, a bookmarked hash route and a catalogue recording. Update this README’s Live Demonstration section with the verified URL. Future approved pushes to the selected branch update the site. [GitHub Pages publishing documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-
-### Legacy media history
-
-The initial commit `9db0392` contains two MP3s and a collection cover under each of `Songs/English`, `Songs/Bengali` and `Songs/Hindi`. It also contains the legacy logo files and icons under `Images/`. The media was first removed from the tracked tree by `ddc8c98`. The current working tree has no legacy media or graphics. The initial commit remains reachable from local and remote `main`. Deleting paths in a later commit leaves their earlier contents accessible. No additional remote branches, tags or advertised pull-request refs were found during the audit.
-
-| Historical directory | Recordings and artwork affected |
-| --- | --- |
-| `Songs/English/` | `Little Bit Better - Caleb Hearn, ROSIE.mp3`, `Missing Piece - Vance Joy.mp3`, `cover.jpeg` |
-| `Songs/Bengali/` | `Kichchu Chaini Aami - Anirban Bhattacharya.mp3`, `Majhe Majhe Tobo - Arindom.mp3`, `cover.jpeg` |
-| `Songs/Hindi/` | `Kyon - Papon, Sunidhi Chauhan.mp3`, `Pasoori - Shae Gill, Ali Sethi.mp3`, `cover.jpeg` |
-| `Images/` | `logo1.svg`, `logo2.png`, and legacy interface and social icons |
-
-<details>
-<summary>Approved history cleanup procedure</summary>
-
-Perform these steps only after the repository owner explicitly approves the history rewrite and replacement of remote `main`. Coordinate a pause in pushes and review GitHub branch protections first. Keep the backup private and outside the publishing repository.
-
-1. From the clean, finalized working checkout, record all local and remote refs using `git for-each-ref` and `git ls-remote origin`. If the remote has additional branches, tags, pull-request refs or commits beyond the audited state, review them before using this main-only procedure. Review forks and existing clones separately.
-2. In PowerShell, save a private bundle and make a fresh scratch clone of the finalized local branch. Install [git-filter-repo](https://github.com/newren/git-filter-repo) separately from the project before running the filter.
-
-   ```powershell
-   $repo = (Get-Location).Path
-   $github = 'https://github.com/HimeshBhattacharjee/SymfonyX.git'
-   $remoteTip = ((git ls-remote $github refs/heads/main) -split '\s+')[0]
-   if ($remoteTip -ne '9db03923b6d9103454657b85105230d4aca7cace') {
-       throw 'Remote main changed. Review the remote before proceeding.'
-   }
-   $scratch = Join-Path (Split-Path $repo) ('SymfonyX-clean-' + [guid]::NewGuid())
-   git bundle create "${scratch}.bundle" main
-   git bundle verify "${scratch}.bundle"
-   git clone --no-local --single-branch --branch main --no-tags $repo $scratch
-   Set-Location $scratch
-   git filter-repo --path Songs/ --path Images/ --invert-paths
-   git log --all -- Songs Images
-   git rev-list --objects --all | Select-String ' (Songs|Images)/'
-   git ls-tree -r --name-only main
-   git fsck --full
-   ```
-
-3. Stop if any command fails or the history scans return legacy paths. Review the rewritten commits and confirm that the tip contains only the five documented files. Serve the rewritten tip locally and check playback and relative paths. Then replace only remote `main` using the previously recorded tip as an explicit lease.
-
-   ```powershell
-   git remote add origin $github
-   git push "--force-with-lease=refs/heads/main:${remoteTip}" origin main:main
-   git ls-remote origin
-   ```
-
-4. After a successful push, restore branch protection. Verify the rewritten branch from a fresh clone, then configure Pages. Ask anyone with an existing clone to move to the rewritten history and avoid merging the old history back. Commit hashes and links to them change. Forks, existing clones, pull-request refs and cached views may retain old objects. Review these separately with their owners or GitHub. Never push the private backup bundle or a branch from it. [Git history removal guidance](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
-
-</details>
+In the existing GitHub repository, open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select **main** and **/(root)**, and save. GitHub serves the static files directly from the branch. Subsequent pushes to `main` trigger a new deployment. Check the deployment status in GitHub, then verify the reported URL, a hash route and catalogue playback. [GitHub Pages publishing documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Author
 
