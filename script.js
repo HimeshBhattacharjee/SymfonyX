@@ -8,7 +8,7 @@ const editor = $("#editor");
 const now = $("#now");
 const systemTheme = matchMedia("(prefers-color-scheme: light)");
 const languageNames = { English: "Ultimate English Hits", Bengali: "Bengali Melodies", Hindi: "Bollywood & Beyond" };
-const hues = { English: 148, Bengali: 176, Hindi: 28 };
+const hues = { English: 213, Bengali: 229, Hindi: 249 };
 const views = {
     home: ["Home", "home"], search: ["Search", "search"], library: ["Your Library", "library"],
     liked: ["Liked Songs", "heart"], recent: ["Recently Played", "clock"], playlists: ["My Playlists", "list"],
@@ -17,18 +17,24 @@ const views = {
 const commons = "https://commons.wikimedia.org/wiki/File:";
 const media = "https://upload.wikimedia.org/wikipedia/commons/";
 const catalogue = [
-    { id: "open-english", title: "Auld Lang Syne", artist: "Bautsch", language: "English", genre: "Traditional",
+    {
+        id: "open-english", title: "Auld Lang Syne", artist: "Bautsch", language: "English", genre: "Traditional",
         duration: 43, year: 2025, source: commons + "AuldLangSyne.ogg", url: media + "a/a6/AuldLangSyne.ogg",
-        license: "CC0 1.0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
-    { id: "open-bengali", title: "আমার মুক্তি আলোয় আলোয়", artist: "Paramanu Sarkar", language: "Bengali",
+        license: "CC0 1.0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+        id: "open-bengali", title: "আমার মুক্তি আলোয় আলোয়", artist: "Paramanu Sarkar", language: "Bengali",
         genre: "Rabindra Sangeet · instrumental", duration: 216, year: 2025,
         source: commons + "Amar_mukti_aloy_aloy_(Rabindra_Sangeet)_on_Electric_guitar_by_Paramanu_Sarkar.ogg",
         url: media + "f/f8/Amar_mukti_aloy_aloy_%28Rabindra_Sangeet%29_on_Electric_guitar_by_Paramanu_Sarkar.ogg",
-        license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/" },
-    { id: "open-hindi", title: "Kirtana in Hindi", artist: "Local performers · recorded by Subhashish Panigrahi",
+        license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+        id: "open-hindi", title: "Kirtana in Hindi", artist: "Local performers · recorded by Subhashish Panigrahi",
         language: "Hindi", genre: "Devotional", duration: 89, year: 2013, source: commons + "Kirtana_in_Hindi.ogg",
         url: media + "transcoded/7/72/Kirtana_in_Hindi.ogg/Kirtana_in_Hindi.ogg.mp3", transcoded: true, license: "CC BY-SA 3.0",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" }
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
 ];
 
 const paths = {
@@ -187,7 +193,7 @@ function rebuildCatalogue() {
 
 function art(track = {}) {
     const url = artwork.get(track.id);
-    return `<span class="art" style="--hue:${Object.hasOwn(hues, track.language) ? hues[track.language] : 252}" aria-hidden="true">${url ? `<img src="${url}" alt="">` : icon("music")}</span>`;
+    return `<span class="art" style="--hue:${Object.hasOwn(hues, track.language) ? hues[track.language] : 220}" aria-hidden="true">${url ? `<img src="${url}" alt="">` : icon("music")}</span>`;
 }
 
 function languages() {
@@ -334,7 +340,7 @@ function searchResults() {
 function searchView() {
     return heading("Search") + `<div class="searchbar"><label>Search your music<input type="search" id="search" value="${escape(search.query)}" placeholder="Songs, artists, albums and more"></label>
         <label>Language<select id="language-filter"><option value="">All languages</option>${languages().map(language =>
-            `<option ${search.language === language ? "selected" : ""}>${escape(language)}</option>`).join("")}</select></label>
+        `<option ${search.language === language ? "selected" : ""}>${escape(language)}</option>`).join("")}</select></label>
         ${button("Clear", "clear-search")}</div><div id="results" class="panel"></div>`;
 }
 
@@ -346,7 +352,7 @@ function settingsView() {
         section("Data and privacy", `<div class="panel"><p>Export playlists, likes, listening history, preferences and track metadata. Backups exclude audio and artwork files. Reimport your original audio to reconnect matching tracks. Imported files stay in this browser.</p>
         <div class="actions">${button("Export JSON", "export")}${button("Import JSON", "backup")}${button("Reset all app data", "reset")}</div></div>`) +
         section("Recording credits", `<div class="panel">${catalogue.map(track => `<p>${escape(track.title)} · ${escape(track.artist)} · <a href="${track.source}">Recording source</a> · <a href="${track.licenseUrl}">${track.license}</a>. ${track.transcoded ? "Wikimedia Commons MP3 transcode streamed as provided." : "Original file streamed from Wikimedia Commons."}</p>`).join("")}</div>`) +
-        section("About SymfonyX", '<p class="panel">An independent educational project by Himesh Bhattacharjee, unaffiliated with Spotify. Keyboard shortcuts: Space plays or pauses, Left and Right seek by five seconds.</p>');
+        section("About SymfonyX", '<p class="panel">An independent music player by Himesh Bhattacharjee. Use Space to play or pause and the Left and Right arrow keys to seek by five seconds.</p>');
 }
 
 function render() {
@@ -371,7 +377,7 @@ function render() {
     if (route === "playlists") content.innerHTML = heading("My Playlists", "", button("Create playlist", "playlist-create", { className: "primary" })) + playlistCards();
     if (route === "local") content.innerHTML = heading("Local Music", stats(imports.map(track => track.id))) +
         `<section class="panel drop" id="drop"><h2>Import audio</h2><p>Drop files here or use the picker. MP3, WAV, OGG, M4A, AAC and FLAC support depends on your browser.</p>
-        <p>To restore your original SymfonyX library, select the files from each language subfolder in your local Songs folder. Choose the matching language before each import.</p>
+        <p>Choose a language before importing to group your tracks automatically. Imported files stay in this browser.</p>
         <label>Language for this import<input id="import-language" list="language-options" placeholder="Optional" maxlength="40" value="${escape(importLanguage)}"></label>
         ${languageOptions()}<label>Choose audio files<input id="audio-files" type="file" multiple accept="audio/*,.mp3,.wav,.ogg,.oga,.opus,.m4a,.aac,.flac,.webm" ${importing ? "disabled" : ""}></label>
         <p id="import-status" role="status">${escape(importing ? importStatus || "Import in progress…" : importStatus)}</p></section>` +
@@ -437,11 +443,11 @@ function renderPlayback() {
             <p data-media-status role="status"></p>${transport()}<div class="actions">${volume()}${track ? likeButton(track) + button("Add to playlist", "add-playlist", { value: current }) : ""}</div>
             ${track?.source ? `<small><a href="${track.source}">Recording source</a> · <a href="${track.licenseUrl}">${track.license}</a></small>` : track ? "<small>Imported from this device</small>" : ""}
             </div><section><h3>Up next</h3>${pending.length ? `<ol class="queue">${pending.map((key, index) => {
-                const item = catalogueMap.get(key);
-                return `<li><span>${escape(item?.title || "Track unavailable")}</span><div class="actions">
+            const item = catalogueMap.get(key);
+            return `<li><span>${escape(item?.title || "Track unavailable")}</span><div class="actions">
                 ${button("Play", "queue-play", { value: index })}${button("Up", "queue-up", { value: index, disabled: index === 0 })}
                 ${button("Down", "queue-down", { value: index, disabled: index === pending.length - 1 })}${button("Remove", "queue-remove", { value: index })}</div></li>`;
-            }).join("")}</ol>` : empty("Your queue is empty. Add songs from any track menu.")}</section></div>`;
+        }).join("")}</ol>` : empty("Your queue is empty. Add songs from any track menu.")}</section></div>`;
     }
     if (region && action) $$("[data-action]", region).find(control => control.dataset.action === action && control.dataset.value === value)?.focus({ preventScroll: true });
     if (region && focused?.hasAttribute("data-seek")) $("[data-seek]", region)?.focus({ preventScroll: true });
@@ -779,15 +785,15 @@ function editProfile() {
     if (!profile) return auth("login");
     edit("Edit profile", field("Display name", "name", profile.name, "required") +
         `<p>@${escape(profile.username)}</p>${button("Sign out", "logout")}`, async data => {
-        const name = textValue(data.get("name"), 60);
-        if (!name) throw new Error("Enter a display name.");
-        const updated = { ...profile, name };
-        await storeRequest("profiles", "put", updated);
-        profile = updated;
-        accountButtons();
-        render();
-        toast("Profile updated.");
-    });
+            const name = textValue(data.get("name"), 60);
+            if (!name) throw new Error("Enter a display name.");
+            const updated = { ...profile, name };
+            await storeRequest("profiles", "put", updated);
+            profile = updated;
+            accountButtons();
+            render();
+            toast("Profile updated.");
+        });
 }
 
 
@@ -796,19 +802,19 @@ function editPlaylist(item) {
     edit(item ? "Edit playlist" : "Create playlist",
         field("Name", "name", item?.name || "", "required") +
         `<label>Description<textarea name="description" maxlength="500" rows="3">${escape(item?.description || "")}</textarea></label>`, async data => {
-        const name = textValue(data.get("name"));
-        if (!name) throw new Error("Enter a playlist name.");
-        const description = textValue(data.get("description"), 500);
-        if (item) Object.assign(item, { name, description });
-        else {
-            item = { id: id(), name, description, tracks: [] };
-            state.playlists.push(item);
-        }
-        await persist();
-        location.hash = routeLink("playlist", item.id);
-        render();
-        toast("Playlist saved.");
-    });
+            const name = textValue(data.get("name"));
+            if (!name) throw new Error("Enter a playlist name.");
+            const description = textValue(data.get("description"), 500);
+            if (item) Object.assign(item, { name, description });
+            else {
+                item = { id: id(), name, description, tracks: [] };
+                state.playlists.push(item);
+            }
+            await persist();
+            location.hash = routeLink("playlist", item.id);
+            render();
+            toast("Playlist saved.");
+        });
 }
 
 function addToPlaylist(key) {
@@ -941,8 +947,10 @@ async function importFiles(files) {
             const duration = await probeAudio(file);
             const base = file.name.replace(/\.[^.]+$/, "");
             const separator = base.indexOf(" - ");
-            const fields = metadata({ title: separator < 0 ? base : base.slice(0, separator),
-                artist: separator < 0 ? "" : base.slice(separator + 3), language });
+            const fields = metadata({
+                title: separator < 0 ? base : base.slice(0, separator),
+                artist: separator < 0 ? "" : base.slice(separator + 3), language
+            });
             const track = { ...fields, ...state.metadata[key], id: key, owner, duration, blob: file };
             if (!track.language) track.language = language;
             if (!track.title) track.title = file.name;
@@ -1072,7 +1080,11 @@ function moveItem(items, index, offset) {
 }
 
 const actions = {
-    nav: () => toggleDrawer(!$("#sidebar").classList.contains("open")),
+    nav: () => {
+        const open = !$("#sidebar").classList.contains("open");
+        toggleDrawer(open);
+        if (open) $('#navigation [aria-current="page"]')?.focus();
+    },
     theme: () => {
         changeTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
         $('[data-action="theme"]').focus();
@@ -1178,8 +1190,12 @@ document.addEventListener("click", async event => {
         await actions[control.dataset.action]?.(control.dataset.value, container ? JSON.parse(container.dataset.tracks) : []);
     } catch (error) { toast(error.message || "The action could not be completed."); }
 });
-$("#navigation").addEventListener("click", event => {
-    if (event.target.closest("a")) {
+$(".skip").addEventListener("click", event => {
+    event.preventDefault();
+    content.focus();
+});
+$("#sidebar").addEventListener("click", event => {
+    if (event.target.closest("#navigation a, .brand")) {
         toggleDrawer(false);
         content.focus({ preventScroll: true });
     }

@@ -1,42 +1,55 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="SymfonyX, a browser-local music player by Himesh Bhattacharjee.">
     <title>SymfonyX - Vibe &amp; Thrive</title>
-    <link rel="icon" href="Images/logo1.svg" type="image/svg+xml">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..700&amp;family=Noto+Sans+Devanagari:wght@400..700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;family=Space+Grotesk:wght@500..700&amp;display=swap">
     <link rel="stylesheet" href="utility.css">
     <link rel="stylesheet" href="style.css">
     <script defer src="script.js"></script>
 </head>
+
 <body>
     <a class="skip" href="#content">Skip to content</a>
     <div class="shell">
         <aside id="sidebar" aria-label="Sidebar">
-            <a class="brand" href="#home"><img src="Images/logo1.svg" alt=""><span>SymfonyX<small>Vibe &amp; Thrive</small></span></a>
+            <a class="brand" href="#home">Symfony<span>X</span><small>Vibe &amp; Thrive</small></a>
             <nav id="navigation" aria-label="Main navigation"></nav>
             <footer class="credits">
-                <p>Independent educational project by Himesh Bhattacharjee. Unaffiliated with Spotify.</p>
-                <div><a href="https://github.com/HimeshBhattacharjee">GitHub</a> <a href="https://www.linkedin.com/in/himeshbhattacharjee/">LinkedIn</a> </div>
+                <p>Independent music player by Himesh Bhattacharjee.</p>
+                <div><a href="https://github.com/HimeshBhattacharjee">GitHub</a> <a
+                        href="https://www.linkedin.com/in/himeshbhattacharjee/">LinkedIn</a> </div>
             </footer>
         </aside>
         <div class="workspace">
             <header class="topbar">
-                <button class="mobile" data-action="nav" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button>
+                <button class="mobile icon" type="button" data-action="nav" aria-label="Toggle navigation"
+                    aria-controls="sidebar" aria-expanded="false"><span aria-hidden="true">☰</span></button>
+                <a class="mobile mobile-brand brand" href="#home">Symfony<span>X</span></a>
                 <span class="location" id="location">Home</span>
                 <div class="actions" id="account"></div>
             </header>
-            <main id="content" tabindex="-1" aria-busy="true"><p class="empty">Opening your music library…</p></main>
+            <main id="content" tabindex="-1" aria-busy="true">
+                <p class="empty">Opening your music library…</p>
+            </main>
         </div>
     </div>
     <section id="player" aria-label="Music player"></section>
     <audio id="audio" preload="metadata"></audio>
     <dialog id="now" aria-labelledby="now-title">
-        <header class="dialog-head"><h2 id="now-title">Now Playing</h2><button data-action="close-now">Close</button></header>
+        <header class="dialog-head">
+            <h2 id="now-title">Now Playing</h2><button data-action="close-now">Close</button>
+        </header>
         <div id="now-body"></div>
     </dialog>
     <dialog id="editor" aria-labelledby="editor-title"></dialog>
     <div id="toast" role="status" aria-live="polite"></div>
 </body>
+
 </html>
