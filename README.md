@@ -102,18 +102,6 @@ JSON backups include profile data such as playlists, likes, preferences and trac
 
 Artwork for the public catalogue is generated in CSS with inline icons. The [Google Fonts families](https://github.com/google/fonts/tree/main/ofl) Space Grotesk, Plus Jakarta Sans, Noto Sans Bengali and Noto Sans Devanagari are distributed under the SIL Open Font License. The repository has no standalone software licence. The third-party recording and font licences apply to their respective works.
 
-### Preferred recordings
-
-These commercial recordings are available on authorized services. SymfonyX keeps the openly licensed catalogue above for native playback. If you already have a lawful, browser-compatible copy of a preferred recording, you can add it privately through **Local Music**.
-
-| Language | Recording and release | Authorized listening |
-| --- | --- | --- |
-| English | **I Think They Call This Love** by Elliot James Reay, released as a single on July 17, 2024 | [Apple Music](https://music.apple.com/us/album/i-think-they-call-this-love-single/1774111278) |
-| Bengali | **Jodi Kichhu Amare Shudhao — যদি কিছু আমারে শুধাও** by Shyamal Mitra, with music and lyrics by Salil Chowdhury. Saregama’s *Music Of Salil Chowdhuri* listing credits the recording to 1963. | [Amazon Music](https://music.amazon.in/tracks/B0752D2JKV) · [Saregama’s official compilation](https://www.youtube.com/watch?v=xumUErOiH14&t=2065s) |
-| Hindi | **Gehra Hua (From Dhurandhar)**, credited to Shashwat Sachdev, Arijit Singh, Irshad Kamil and Armaan Khan. The soundtrack single was released on November 27, 2025. | [Apple Music](https://music.apple.com/us/song/1856547753) · [Saregama’s official video](https://www.youtube.com/watch?v=GX9x62kFsVU) |
-
-Apple’s Search API previews are licensed as promotional content under [Apple’s terms](https://performance-partners.apple.com/search-api). The links above open the licensed services for listening outside the SymfonyX queue.
-
 ## Browser compatibility
 
 Use a current browser with HTML audio, IndexedDB, Web Crypto, native dialogs and CSS grid. Use HTTPS or localhost for profile creation and audio import. Codec support varies by browser and operating system. The app tests whether selected files can be opened before importing them. Media Session controls are available where the browser and operating system expose them. System fonts remain available when the web fonts cannot load.
